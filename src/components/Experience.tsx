@@ -1,3 +1,5 @@
+import { useScrollReveal } from '../hooks';
+
 const experiences = [
     {
         period: '2023 - 2024',
@@ -30,12 +32,14 @@ const experiences = [
 ];
 
 export default function Experience() {
+    const sectionRef = useScrollReveal();
+
     return (
-        <section id="experience" className="py-28 border-t border-white/5">
+        <section id="experience" className="py-28 border-t border-white/5" ref={sectionRef}>
             <div style={{ maxWidth: '72rem', margin: '0 auto', padding: '0 1.5rem', width: '100%', paddingTop: '2rem' }}>
 
                 {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 reveal">
                     <div>
                         <p className="section-label mb-3">// career timeline</p>
                         <h2 className="font-display font-bold text-4xl md:text-5xl text-white">Experience</h2>
@@ -53,7 +57,7 @@ export default function Experience() {
                         top: '12px',
                         bottom: '12px',
                         width: '1px',
-                        background: 'linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.1), transparent)',
+                        background: 'linear-gradient(to bottom, var(--accent-glow), var(--accent-glow-dim), transparent)',
                     }} className="md:hidden" />
                     <div style={{
                         position: 'absolute',
@@ -61,11 +65,11 @@ export default function Experience() {
                         top: '12px',
                         bottom: '12px',
                         width: '1px',
-                        background: 'linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.1), transparent)',
+                        background: 'linear-gradient(to bottom, var(--accent-glow), var(--accent-glow-dim), transparent)',
                     }} className="hidden md:block" />
 
                     {experiences.map((exp, i) => (
-                        <div key={i} style={{ position: 'relative' }}>
+                        <div key={i} style={{ position: 'relative' }} className={`reveal reveal-delay-${Math.min(i + 1, 6)}`}>
 
                             {/* Desktop layout */}
                             <div className="hidden md:block">
@@ -78,14 +82,13 @@ export default function Experience() {
                                         </div>
                                     </div>
 
-                                    {/* Diamond dot */}
-                                    <div style={{
+                                    {/* Diamond dot with accent glow */}
+                                    <div className="timeline-dot" style={{
                                         position: 'absolute',
                                         left: '144px',
                                         top: '8px',
                                         width: '8px',
                                         height: '8px',
-                                        background: '#fff',
                                         transform: 'translateX(-50%)',
                                         clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
                                         zIndex: 10,
@@ -94,12 +97,12 @@ export default function Experience() {
                                     {/* Content */}
                                     <div style={{ paddingLeft: '2rem' }}>
                                         <h3 className="font-display font-bold text-xl text-white mb-1">{exp.role}</h3>
-                                        <p className="font-mono text-xs text-white/40 mb-4">{exp.company}</p>
+                                        <p className="font-mono text-xs accent-text-dim mb-4">{exp.company}</p>
                                         <p className="text-sm text-white/50 mb-5 leading-relaxed">{exp.description}</p>
                                         <ul className="space-y-1.5 mb-5">
                                             {exp.responsibilities.map((a, j) => (
                                                 <li key={j} className="flex gap-2 text-xs text-white/55">
-                                                    <span className="font-mono text-white/25 mt-0.5">→</span>
+                                                    <span className="font-mono accent-text-dim mt-0.5">→</span>
                                                     {a}
                                                 </li>
                                             ))}
@@ -115,14 +118,13 @@ export default function Experience() {
 
                             {/* Mobile layout */}
                             <div className="md:hidden" style={{ paddingLeft: '1.5rem', position: 'relative' }}>
-                                {/* Diamond dot */}
-                                <div style={{
+                                {/* Diamond dot with accent glow */}
+                                <div className="timeline-dot" style={{
                                     position: 'absolute',
                                     left: '0px',
                                     top: '6px',
                                     width: '8px',
                                     height: '8px',
-                                    background: '#fff',
                                     clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
                                     zIndex: 10,
                                 }} />
@@ -131,12 +133,12 @@ export default function Experience() {
                                     <span className="tag-pill ml-2">{exp.type}</span>
                                 </div>
                                 <h3 className="font-display font-bold text-xl text-white mb-1">{exp.role}</h3>
-                                <p className="font-mono text-xs text-white/40 mb-4">{exp.company}</p>
+                                <p className="font-mono text-xs accent-text-dim mb-4">{exp.company}</p>
                                 <p className="text-sm text-white/50 mb-5 leading-relaxed">{exp.description}</p>
                                 <ul className="space-y-1.5 mb-5">
                                     {exp.responsibilities.map((a, j) => (
                                         <li key={j} className="flex gap-2 text-xs text-white/55">
-                                            <span className="font-mono text-white/25 mt-0.5">→</span>
+                                            <span className="font-mono accent-text-dim mt-0.5">→</span>
                                             {a}
                                         </li>
                                     ))}
@@ -154,9 +156,9 @@ export default function Experience() {
 
                 {/* Education */}
                 <div style={{ marginTop: '7rem', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1rem', paddingBottom: '1rem' }}>
-                    <p className="section-label mb-3 text-center">// education</p>
-                    <div className="flex justify-center">
-                        <div className="border border-white/[0.08] bg-white/[0.01] p-6 flex justify-between items-start hover:border-white/25 transition-colors w-full max-w-2xl">
+                    <p className="section-label mb-3 text-center reveal">// education</p>
+                    <div className="flex flex-col items-center gap-3">
+                        <div className="border border-white/[0.08] bg-white/[0.01] p-6 flex justify-between items-start hover:border-white/25 transition-colors w-full max-w-2xl card-hover reveal reveal-delay-1">
                             <div>
                                 <h4 className="font-display font-semibold text-white mb-1">B.S. Computer Science</h4>
                                 <p className="text-sm text-white/40">Ateneo de Davao University</p>
@@ -165,9 +167,7 @@ export default function Experience() {
                                 <p className="font-mono text-xs text-white/40">2019 - 2026</p>
                             </div>
                         </div>
-                    </div>
-                    <div className="flex justify-center">
-                        <div className="border border-white/[0.08] bg-white/[0.01] p-6 flex justify-between items-start hover:border-white/25 transition-colors w-full max-w-2xl">
+                        <div className="border border-white/[0.08] bg-white/[0.01] p-6 flex justify-between items-start hover:border-white/25 transition-colors w-full max-w-2xl card-hover reveal reveal-delay-2">
                             <div>
                                 <h4 className="font-display font-semibold text-white mb-1">Technical Vocational - ICT</h4>
                                 <p className="text-sm text-white/40">STI College of Davao</p>
