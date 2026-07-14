@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useScrollReveal } from "../hooks";
 
 const categories = [
     {
@@ -43,7 +44,7 @@ function SkillBar({ name, level, animate }: { name: string; level: number; anima
         <div className="mb-4">
             <div className="flex justify-between mb-1.5">
                 <span className="font-body text-sm text-white/70">{name}</span>
-                <span className="font-body text-sm text-white/30">{level}%</span>
+                <span className="font-mono text-sm accent-text-dim">{level}%</span>
             </div>
             <div className="skill-bar">
                 <div className="skill-bar-fill" style={{ width: animate ? `${level}%` : '0%' }} />
@@ -54,13 +55,13 @@ function SkillBar({ name, level, animate }: { name: string; level: number; anima
 
 const CertList = () => (
     <div className="border border-white/[0.08] bg-white/[0.02] p-5">
-        <p className="font-mono text-xs text-white/30 mb-3">// certifications</p>
+        <p className="font-mono text-xs accent-text-dim mb-3">// certifications</p>
         {[
             ['CCNA', 'Cisco Certified Network Associate'],
             ['CCNA', 'Cisco Certified Network Security'],
             ['CCNA', 'Cisco Certified CyberOps Associate'],
-        ].map(([code, name]) => (
-            <div key={code} className="flex items-center gap-3 py-2.5 border-b border-white/5 last:border-b-0">
+        ].map(([code, name], i) => (
+            <div key={`${code}-${i}`} className="flex items-center gap-3 py-2.5 border-b border-white/5 last:border-b-0">
                 <span className="font-mono text-xs text-white bg-white/10 px-2 py-0.5 shrink-0">{code}</span>
                 <span className="text-sm text-white/50">{name}</span>
             </div>
@@ -73,6 +74,7 @@ export default function Skills() {
     const [animated, setAnimated] = useState(false);
     const [activeTab, setActiveTab] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
+    const sectionRef = useScrollReveal();
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -109,9 +111,12 @@ export default function Skills() {
     );
 
     return (
-        <section id="skills" className="py-28 border-t border-white/5" ref={ref}>
+        <section id="skills" className="py-28 border-t border-white/5" ref={(el) => {
+            (ref as any).current = el;
+            (sectionRef as any).current = el;
+        }}>
             <div style={{ maxWidth: '72rem', margin: '0 auto', padding: '0 1.5rem', width: '100%', paddingBottom: '2rem' }}>
-                <div className="text-center mb-16">
+                <div className="text-center mb-16 reveal">
                     <p className="section-label mb-3">// capabilities</p>
                     <h2 className="font-display font-bold text-4xl md:text-5xl text-white">Skills & Arsenal</h2>
                 </div>
@@ -119,16 +124,16 @@ export default function Skills() {
                 {isMobile ? (
                     /* ── MOBILE: fully stacked ── */
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                        <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem' }}>
+                        <div className="reveal reveal-delay-1" style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem' }}>
                             <TabButtons />
                         </div>
-                        <div className="border border-white/[0.08] bg-white/[0.02] p-6">
+                        <div className="border border-white/[0.08] bg-white/[0.02] p-6 reveal reveal-delay-2">
                             <p className="section-label mb-6">{categories[activeTab].label}</p>
                             {categories[activeTab].skills.map(skill => (
                                 <SkillBar key={skill.name} {...skill} animate={animated} />
                             ))}
                         </div>
-                        <div>
+                        <div className="reveal reveal-delay-3">
                             <p className="section-label mb-4">Tools & Technologies</p>
                             <div className="flex flex-wrap gap-2 mb-6">
                                 {tools.map(tool => <span key={tool} className="tag-pill">{tool}</span>)}
@@ -138,7 +143,7 @@ export default function Skills() {
                     </div>
                 ) : (
                     /* ── DESKTOP: 3-col, all inline styles to guarantee layout ── */
-                    <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1fr', gap: '1.5rem' }}>
+                    <div className="reveal reveal-delay-1" style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1fr', gap: '1.5rem' }}>
                         {/* Column 1 — Tabs */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             <TabButtons />
